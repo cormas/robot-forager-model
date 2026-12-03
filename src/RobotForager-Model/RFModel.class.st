@@ -227,14 +227,14 @@ RFModel >> shouldCommunicate: anObject [
 RFModel >> step [
 	
 	<control>
-	(self @@? RFRobot) do: #step.
+	self askAll: RFRobot toDo: #step.
 ]
 
 { #category : 'stepping' }
 RFModel >> stepCollaboratively [
 	
 	<control>
-	(self @@? RFRobot) do: #stepCollaboratively 
+	self askAll: RFRobot toDo: #stepCollaboratively 
 ]
 
 { #category : 'stepping' }
@@ -247,5 +247,5 @@ RFModel >> stepParametrizable [
 		ifTrue: [ #stepCollaboratively ]
 		ifFalse: [ #step ].
 		
-	(self @@? RFRobot) do: selector
+	self askAll: RFRobot toDo: selector
 ]
